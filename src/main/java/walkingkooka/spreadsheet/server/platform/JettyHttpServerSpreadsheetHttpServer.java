@@ -122,6 +122,7 @@ import walkingkooka.text.CharSequences;
 import walkingkooka.text.Indentation;
 import walkingkooka.text.LineEnding;
 import walkingkooka.text.TextPrinting;
+import walkingkooka.text.printer.IndentingPrinters;
 import walkingkooka.text.printer.Printers;
 import walkingkooka.tree.expression.ExpressionNumberKind;
 import walkingkooka.tree.expression.convert.ExpressionNumberBinaryNumberConverterFunctions;
@@ -989,7 +990,10 @@ public final class JettyHttpServerSpreadsheetHttpServer extends JettyHttpServerS
     private SpreadsheetEnvironmentContext spreadsheetEnvironmentContext(final Optional<EmailAddress> user) {
         final EnvironmentContext environmentContext = EnvironmentContexts.map(
             CanLogs.printer(
-                Printers.sysOut()
+                IndentingPrinters.hangingIndent(
+                    Printers.sysOut(),
+                    this.indentation
+                )
             ),
             this.charset,
             this.currency,
