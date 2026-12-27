@@ -31,7 +31,6 @@ import walkingkooka.props.Properties;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.spreadsheet.SpreadsheetContext;
 import walkingkooka.spreadsheet.convert.SpreadsheetConverterContexts;
-import walkingkooka.spreadsheet.engine.SpreadsheetEngine;
 import walkingkooka.spreadsheet.engine.SpreadsheetEngineContext;
 import walkingkooka.spreadsheet.environment.SpreadsheetEnvironmentContextTesting;
 import walkingkooka.spreadsheet.expression.SpreadsheetExpressionEvaluationContext;
@@ -310,7 +309,6 @@ public final class JettyHttpServerSpreadsheetHttpServerTest implements PublicCla
         final SpreadsheetServerContext spreadsheetServerContext = this.startServerAndSpreadsheetServerContext();
         final SpreadsheetContext spreadsheetContext = spreadsheetServerContext.createEmptySpreadsheet(OPTIONAL_LOCALE);
 
-        final SpreadsheetEngine engine = spreadsheetContext.spreadsheetEngine();
         final SpreadsheetEngineContext engineContext = spreadsheetContext.spreadsheetEngineContext();
 
         assertThrows(
