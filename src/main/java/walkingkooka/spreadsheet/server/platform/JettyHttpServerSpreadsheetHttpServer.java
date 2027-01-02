@@ -21,6 +21,7 @@ import javaemul.internal.annotations.GwtIncompatible;
 import walkingkooka.Binary;
 import walkingkooka.Cast;
 import walkingkooka.StartableStoppable;
+import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.convert.BinaryNumberConverterFunction;
 import walkingkooka.convert.Converters;
@@ -142,12 +143,14 @@ import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.Currency;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.stream.Collectors;
 
 /**
  * Creates a {@link SpreadsheetHttpServer} with memory stores using a Jetty server using the scheme/host/port from cmd line arguments.
@@ -170,27 +173,29 @@ public final class JettyHttpServerSpreadsheetHttpServer extends JettyHttpServerS
      * Starts a server on the scheme/host/port passed as arguments, serving files from the current directory.
      */
     public static void main(final String[] args) {
-        switch (args.length) {
+        final int argCount = args.length;
+        switch (argCount) {
             case 0:
-                throw new IllegalArgumentException("Missing charset, httpServerUrl, sshdPort, indentation, lineEnding, defaultLocale, loggingLevel, publicHttpHandler, defaultUser for jetty HttpServer");
             case 1:
-                throw new IllegalArgumentException("Missing httpServerUrl, sshdPort, indentation, lineEnding, defaultLocale, loggingLevel, publicHttpHandler, defaultUser for jetty HttpServer");
             case 2:
-                throw new IllegalArgumentException("Missing sshdPort, currency, indentation, lineEnding, defaultLocale, loggingLevel, publicHttpHandler, defaultUser for jetty HttpServer");
             case 3:
-                throw new IllegalArgumentException("Missing currency, lineEnding, defaultLocale, loggingLevel, publicHttpHandler, defaultUser for jetty HttpServer");
             case 4:
-                throw new IllegalArgumentException("Missing indentation, lineEnding, defaultLocale, loggingLevel, publicHttpHandler, defaultUser for jetty HttpServer");
             case 5:
-                throw new IllegalArgumentException("Missing lineEnding, defaultLocale, loggingLevel, publicHttpHandler, defaultUser for jetty HttpServer");
             case 6:
-                throw new IllegalArgumentException("Missing default Locale, loggingLevel, publicHttpHandler, defaultUser for jetty HttpServer");
             case 7:
-                throw new IllegalArgumentException("Missing default Locale, publicHttpHandler, defaultUser for jetty HttpServer");
             case 8:
-                throw new IllegalArgumentException("Missing publicHttpHandler, defaultUser for jetty HttpServer");
             case 9:
-                throw new IllegalArgumentException("Missing defaultUser for jetty HttpServer");
+                final List<String> missing = Lists.of(
+                    "charset,httpServerUrl,sshdPort,indentation,lineEnding,defaultLocale,loggingLevel,publicHttpHandler,defaultUser"
+                        .split(",")
+                );
+                throw new IllegalArgumentException(
+                    "Missing " +
+                        missing.subList(argCount, 9)
+                            .stream()
+                            .collect(Collectors.joining(", ")) +
+                        " for jetty HttpServer"
+                );
             default:
                 with(
                     charset(args[0]),
