@@ -54,6 +54,8 @@ public final class JettyHttpServerSpreadsheetHttpServerTest implements PublicCla
 
     private final static HttpHandler<SpreadsheetServerContext> PUBLIC_HTTP_HANDLER = HttpHandlers.fake();
 
+    private final static IpPort SSH_PORT = IpPort.with(2000);
+
     @Test
     public void testSpreadsheetMetadataCreatorWithoutLocale() {
         final SpreadsheetServerContext spreadsheetServerContext = this.startServerAndSpreadsheetServerContext();
@@ -339,7 +341,7 @@ public final class JettyHttpServerSpreadsheetHttpServerTest implements PublicCla
         final JettyHttpServerSpreadsheetHttpServer server = JettyHttpServerSpreadsheetHttpServer.with(
             CHARSET,
             SERVER_URL,
-            IpPort.with(2000), // sshdPort
+            SSH_PORT,
             CURRENCY,
             INDENTATION,
             LINE_ENDING,
