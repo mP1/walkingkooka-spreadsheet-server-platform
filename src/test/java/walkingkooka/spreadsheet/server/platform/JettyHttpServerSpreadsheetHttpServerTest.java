@@ -29,6 +29,7 @@ import walkingkooka.net.http.server.HttpHandler;
 import walkingkooka.net.http.server.HttpHandlers;
 import walkingkooka.props.Properties;
 import walkingkooka.reflect.PublicClassTesting;
+import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.spreadsheet.SpreadsheetContext;
 import walkingkooka.spreadsheet.convert.SpreadsheetConverterContexts;
 import walkingkooka.spreadsheet.engine.SpreadsheetEngineContext;
@@ -50,11 +51,62 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class JettyHttpServerSpreadsheetHttpServerTest implements PublicClassTesting<JettyHttpServerSpreadsheetHttpServer>,
     SpreadsheetEnvironmentContextTesting,
-    StorageContextTesting {
+    StorageContextTesting,
+    ThrowableTesting {
 
     private final static HttpHandler<SpreadsheetServerContext> PUBLIC_HTTP_HANDLER = HttpHandlers.fake();
 
     private final static IpPort SSH_PORT = IpPort.with(2000);
+
+    @Test
+    public void testMainWithZeroArgs() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> JettyHttpServerSpreadsheetHttpServer.main(
+                    new String[0]
+                )
+            ),
+            "Missing charset, httpServerUrl, sshdPort, indentation, lineEnding, defaultLocale, loggingLevel, publicHttpHandler, defaultUser for jetty HttpServer"
+        );
+    }
+
+    @Test
+    public void testMainWithOneArgs() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> JettyHttpServerSpreadsheetHttpServer.main(
+                    new String[]{
+                        "11"
+                    }
+                )
+            ),
+            "Missing httpServerUrl, sshdPort, indentation, lineEnding, defaultLocale, loggingLevel, publicHttpHandler, defaultUser for jetty HttpServer"
+        );
+    }
+
+    @Test
+    public void testMainWithEightArgs() {
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> JettyHttpServerSpreadsheetHttpServer.main(
+                    new String[]{
+                        "11",
+                        "22",
+                        "33",
+                        "44",
+                        "55",
+                        "66",
+                        "77",
+                        "88"
+                    }
+                )
+            ),
+            "Missing defaultUser for jetty HttpServer"
+        );
+    }
 
     @Test
     public void testSpreadsheetMetadataCreatorWithoutLocale() {
