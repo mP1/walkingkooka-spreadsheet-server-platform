@@ -20,6 +20,7 @@ package walkingkooka.spreadsheet.server.platform;
 import javaemul.internal.annotations.GwtIncompatible;
 import walkingkooka.Binary;
 import walkingkooka.Cast;
+import walkingkooka.StartableStoppable;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.convert.BinaryNumberConverterFunction;
 import walkingkooka.convert.Converters;
@@ -152,7 +153,8 @@ import java.util.concurrent.atomic.AtomicLong;
  * Creates a {@link SpreadsheetHttpServer} with memory stores using a Jetty server using the scheme/host/port from cmd line arguments.
  */
 public final class JettyHttpServerSpreadsheetHttpServer extends JettyHttpServerSpreadsheetHttpServerGwt
-    implements JarFileTesting {
+    implements StartableStoppable,
+    JarFileTesting {
 
     LoggerPath SERVER_LOGGER = LoggerPath.parse("server");
 
@@ -974,12 +976,24 @@ public final class JettyHttpServerSpreadsheetHttpServer extends JettyHttpServerS
     /**
      * Starts both the http and terminal servers.
      */
-    private void start() throws IOException {
+    @Override
+    public void start() {
         final SpreadsheetHttpServer httpServer = this.httpServer();
         final ApacheSshdServer sshdServer = this.apacheSshdServer();
 
         httpServer.start();
         sshdServer.start();
+    }
+
+    @Override
+    public void stop() {
+        try {
+            this.httpServer()
+                .stop();
+        } finally {
+            this.apacheSshdServer()
+                .stop();
+        }
     }
 
     /**
