@@ -169,7 +169,7 @@ public final class JettyHttpServerSpreadsheetHttpServer extends JettyHttpServerS
     /**
      * Starts a server on the scheme/host/port passed as arguments, serving files from the current directory.
      */
-    public static void main(final String[] args) throws Exception {
+    public static void main(final String[] args) {
         switch (args.length) {
             case 0:
                 throw new IllegalArgumentException("Missing charset, httpServerUrl, sshdPort, indentation, lineEnding, defaultLocale, loggingLevel, publicHttpHandler, defaultUser for jetty HttpServer");
