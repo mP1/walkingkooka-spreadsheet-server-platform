@@ -389,8 +389,8 @@ public final class JettyHttpServerSpreadsheetHttpServerTest implements PublicCla
         );
     }
 
-    private SpreadsheetServerContext startServerAndSpreadsheetServerContext() {
-        final JettyHttpServerSpreadsheetHttpServer server = JettyHttpServerSpreadsheetHttpServer.with(
+    private JettyHttpServerSpreadsheetHttpServer createHettyHttpServerSpreadsheetHttpServer() {
+        return JettyHttpServerSpreadsheetHttpServer.with(
             CHARSET,
             SERVER_URL,
             SSH_PORT,
@@ -403,11 +403,14 @@ public final class JettyHttpServerSpreadsheetHttpServerTest implements PublicCla
             OPTIONAL_USER,
             HAS_NOW
         );
+    }
 
-        return server.getOrCreateSpreadsheetServerContext(
-            OPTIONAL_DIFFERENT_USER,
-            OPTIONAL_DIFFERENT_LOCALE
-        );
+    private SpreadsheetServerContext startServerAndSpreadsheetServerContext() {
+        return this.createHettyHttpServerSpreadsheetHttpServer()
+            .getOrCreateSpreadsheetServerContext(
+                OPTIONAL_DIFFERENT_USER,
+                OPTIONAL_DIFFERENT_LOCALE
+            );
     }
 
     // Class............................................................................................................
