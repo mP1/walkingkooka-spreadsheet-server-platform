@@ -23,6 +23,7 @@ import walkingkooka.collect.list.Lists;
 import walkingkooka.currency.CurrencyExchangeRaters;
 import walkingkooka.environment.AuditInfo;
 import walkingkooka.environment.ReadOnlyEnvironmentValueException;
+import walkingkooka.net.AbsoluteUrl;
 import walkingkooka.net.IpPort;
 import walkingkooka.net.header.MediaType;
 import walkingkooka.net.http.server.HttpHandler;
@@ -53,6 +54,8 @@ public final class JettyHttpServerSpreadsheetHttpServerTest implements PublicCla
     SpreadsheetEnvironmentContextTesting,
     StorageContextTesting,
     ThrowableTesting {
+
+    private final static AbsoluteUrl SERVER_URL = AbsoluteUrl.parseAbsolute("https://localhost:4000");
 
     private final static HttpHandler<SpreadsheetServerContext> PUBLIC_HTTP_HANDLER = HttpHandlers.fake();
 
@@ -387,6 +390,16 @@ public final class JettyHttpServerSpreadsheetHttpServerTest implements PublicCla
                 )
             )
         );
+    }
+
+    @Test
+    public void testStartStop() {
+        final JettyHttpServerSpreadsheetHttpServer server = this.createHettyHttpServerSpreadsheetHttpServer();
+        try {
+            server.start();
+        } finally {
+            server.stop();
+        }
     }
 
     private JettyHttpServerSpreadsheetHttpServer createHettyHttpServerSpreadsheetHttpServer() {
